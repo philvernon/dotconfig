@@ -28,6 +28,7 @@ Temporary Items
 .luarc.json
 plugin/
 
+config/.config/karabiner/automatic_backups/
 config/.config/beets/discogs_token.json
 config/.config/beets/library.db
 config/.config/beets/log.txt
