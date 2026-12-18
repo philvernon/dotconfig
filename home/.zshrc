@@ -35,7 +35,8 @@ path=(
   "$GOPATH/bin"
   "$HOME/bin"
   "$PNPM_HOME"
-  "./node_modules/.bin"
+  "./node_modules/.bin",
+  "$HOME/.pi/agent/bin/"
   $path
 )
 export PATH
@@ -107,11 +108,10 @@ alias v="nvim"
 alias vb="nvim '+SessionRestore'"
 alias n="nvim"
 alias ,="nvim ."
+alias agents="tmux detach-client -E \"ssh -tt -R /tmp/nav.sock:/tmp/nav.sock agent-desktop 'TMUX_REMOTE_NAV=1 tmux new-session -A -s home'; tmux attach\""
 
 # apps
 alias r="ranger"
-
-
 
 # --------------------------------------------------
 # Custom
@@ -127,7 +127,7 @@ nf() {
 
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	command yazi "$@" --cwd-file="$tmp"
+  YAZI_START_DIR="$PWD" command yazi "$@" --cwd-file="$tmp"
 	IFS= read -r -d '' cwd < "$tmp"
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
 	rm -f -- "$tmp"
@@ -146,9 +146,9 @@ bindkey -s "^F" 'nf^M'
 eval "$(mise activate zsh --shims)"
 
 # pnpm
-export PNPM_HOME="/Users/phil/Library/pnpm"
+export PNPM_HOME='/Users/phil/Library/pnpm'
 case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
+  ":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
@@ -161,3 +161,12 @@ alias pif='PI_CODING_AGENT_DIR="$HOME/dev-trash/piconfig/agent" pi'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end

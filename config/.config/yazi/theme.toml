@@ -29,11 +29,3 @@ unset_alt  = { fg = "red", bg = "reset" }
 [status]
 sep_left  = { open = "", close = "" }
 sep_right = { open = "", close = "" }
-
-
-[icon]
-globs = []
-dirs = []
-files = []
-exts = []
-conds = []
